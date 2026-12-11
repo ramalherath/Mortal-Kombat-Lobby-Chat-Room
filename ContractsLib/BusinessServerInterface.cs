@@ -12,7 +12,7 @@ namespace ContractsLib
     public interface BusinessServerInterface
     {
         [OperationContract]
-        void Login(string username);
+        bool Login(string username);
 
         [OperationContract]
         void Logout(string username);
@@ -39,7 +39,16 @@ namespace ContractsLib
         void SendPrivateFile(string senderName, string recipientName, string fileName, byte[] file);
 
         [OperationContract]
-        List<Message> GetRoomMessages(string username);
+        List<Message> GetPublicMessages(string username);
+
+        [OperationContract]
+        List<Message> GetPrivateMessages(string username, string otherUser);
+
+        [OperationContract]
+        List<SharedFile> GetPublicFiles(string username);
+
+        [OperationContract]
+        List<SharedFile> GetPrivateFiles(string username, string otherUser);
 
         [OperationContract]
         List<Player> GetPlayersInRoom(string username);
